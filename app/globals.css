@@ -1583,3 +1583,223 @@ main:focus-visible {
     .site-shell .hero-cta:hover { opacity: 1; transform: none; transition: none; }
   }
 }
+
+
+/* Controluce — chiaroscuro in motion.
+   Layered light and short compositor-friendly motion, with no new scripts,
+   assets, layout changes, or animation dependencies. */
+@media screen {
+  .site-shell {
+    --light-gold: rgba(213,178,127,.23);
+    --light-paper: rgba(245,239,229,.74);
+    --shadow-contact: 0 2px 6px rgba(42,29,20,.07);
+    --shadow-depth: 0 14px 36px -12px rgba(42,29,20,.20);
+    --shadow-lift: 0 22px 46px -14px rgba(42,29,20,.26);
+    background:
+      radial-gradient(ellipse at 2% 15%,rgba(201,168,121,.15),transparent 40rem),
+      radial-gradient(ellipse at 100% 62%,rgba(138,104,63,.075),transparent 44rem),
+      var(--editorial-paper);
+  }
+
+  /* The existing pointer controller moves a small, soft light layer,
+     not a viewport-sized gradient. The system cursor stays untouched. */
+  .site-shell .ambient-light {
+    inset: 0 auto auto 0;
+    width: clamp(240px,36vw,460px);
+    height: clamp(240px,36vw,460px);
+    background: radial-gradient(circle,rgba(213,178,127,.24),rgba(213,178,127,.06) 45%,transparent 70%);
+    opacity: .8;
+    transform: translate3d(calc(var(--pointer-x) - 50%),calc(var(--pointer-y) - 50%),0);
+    transition: opacity 240ms ease;
+  }
+
+  .site-shell .site-header {
+    background: radial-gradient(ellipse at 50% 0%,rgba(213,178,127,.17),transparent 72%),var(--editorial-paper);
+    box-shadow: 0 10px 24px -16px rgba(42,29,20,.30);
+  }
+  .site-shell .brand-emphasis { transition: color 260ms ease,text-shadow 420ms ease; }
+  .site-shell .brand-link:is(:hover,:focus-visible) .brand-emphasis {
+    text-shadow: 0 0 20px rgba(213,178,127,.48),0 2px 9px rgba(138,104,63,.12);
+  }
+  .site-shell .site-bar { box-shadow: 0 7px 24px rgba(42,29,20,.09),inset 0 1px 0 rgba(255,244,222,.70); }
+  .site-shell .reading-progress__fill { box-shadow: 0 0 10px rgba(213,178,127,.55); }
+
+  /* Cinematic hero: photograph, shadow, warm backlight, then editorial copy.
+     Light is always behind text and does not intercept any interaction. */
+  .site-shell .home-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 26% 32%,rgba(213,178,127,.20),transparent 52%),
+      linear-gradient(115deg,rgba(213,178,127,.085),transparent 40%,rgba(33,26,21,.14));
+    opacity: .85;
+  }
+  .site-shell .home-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg,transparent,#D5B27F 45%,transparent 90%);
+    opacity: .75;
+  }
+  .site-shell .home-hero-image { transform: scale(1.035); }
+  .site-shell .home-hero-copy h1 { text-shadow: 0 4px 28px rgba(20,15,12,.28); }
+  .site-shell .home-hero-copy h1 em { text-shadow: 0 0 28px rgba(213,178,127,.17),0 3px 20px rgba(20,15,12,.30); }
+  .site-shell .hero-cta {
+    background-image: linear-gradient(135deg,rgba(255,244,222,.20),transparent 75%);
+    box-shadow: 0 7px 26px rgba(20,15,12,.25),0 0 22px rgba(213,178,127,.13);
+  }
+
+  /* Editorial surfaces alternate between illuminated paper and shadow. */
+  .site-shell section[aria-labelledby="editorial-voice-title"] {
+    background-image: radial-gradient(ellipse at 12% 0%,rgba(245,239,229,.82),transparent 70%);
+    box-shadow: inset 0 10px 25px -20px rgba(42,29,20,.34);
+  }
+  .site-shell section[aria-labelledby="editorial-voice-title"] aside {
+    background: linear-gradient(90deg,rgba(213,178,127,.13),transparent 95%);
+  }
+  .site-shell #in-evidenza section[aria-labelledby="reading-paths-title"] article {
+    box-shadow: var(--shadow-contact),0 10px 24px -13px rgba(42,29,20,.19),inset 0 1px 0 var(--light-paper);
+    background-image: linear-gradient(145deg,rgba(245,239,229,.88),rgba(233,222,208,.42));
+  }
+  .site-shell .editorial-media-frame {
+    box-shadow: var(--shadow-contact),var(--shadow-depth);
+  }
+  .site-shell .editorial-card .editorial-media-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(135deg,rgba(245,239,229,.15),transparent 35%,transparent 65%,rgba(33,26,21,.10));
+    opacity: .4;
+    transition: opacity 320ms ease;
+  }
+  .site-shell .editorial-card .editorial-media-frame::after { border-color: rgba(245,226,199,.30); }
+  .site-shell .author-card,
+  .site-shell .rss-card,
+  .site-shell .legal-panel,
+  .site-shell .archive-page form,
+  .site-shell main form.border {
+    box-shadow: var(--shadow-contact),0 16px 34px -18px rgba(42,29,20,.22);
+  }
+  .site-shell .article-masthead,
+  .site-shell .category-masthead {
+    background: radial-gradient(ellipse at 86% 0%,rgba(213,178,127,.19),transparent 58%),linear-gradient(130deg,#211A15,#34251D);
+    box-shadow: inset 0 -18px 36px -22px rgba(20,15,12,.55);
+  }
+  .site-shell .quote-glow {
+    background: radial-gradient(ellipse at 50% 0%,rgba(213,178,127,.26),transparent 70%),radial-gradient(ellipse at 4% 85%,rgba(138,104,63,.14),transparent 56%);
+    opacity: .9;
+  }
+  .site-shell .site-footer { box-shadow: 0 -14px 36px -24px rgba(42,29,20,.45); }
+  .site-shell .footer-light { background: radial-gradient(circle,rgba(213,178,127,.18),transparent 68%); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* No permanent transform on page wrappers: sticky TOC and fixed UI
+       keep their original positioning after the entrance finishes. */
+    .site-shell .site-page-transition > * {
+      animation: controluce-page-light 480ms ease-out backwards;
+    }
+    .site-shell .home-hero::before {
+      animation: controluce-light-in 1250ms var(--motion-ease) backwards;
+    }
+    .site-shell .home-hero-image {
+      animation: controluce-camera-in 1150ms var(--motion-ease) backwards;
+      transition: transform 650ms var(--motion-ease);
+    }
+    .site-shell .home-hero-copy.editorial-reveal { animation: none; }
+    .site-shell .home-hero-copy > * { animation: controluce-copy-in 700ms var(--motion-ease) backwards; }
+    .site-shell .home-hero-copy > :nth-child(1) { animation-delay: 50ms; }
+    .site-shell .home-hero-copy > :nth-child(2) { animation-delay: 115ms; }
+    .site-shell .home-hero-copy > :nth-child(3) { animation-delay: 180ms; }
+    .site-shell .home-hero-copy > :nth-child(4) { animation-delay: 245ms; }
+    .site-shell .reveal-on-scroll {
+      transition: opacity 450ms ease,transform 550ms var(--motion-ease);
+    }
+    html.has-reveal-motion .site-shell .reveal-on-scroll:not(.is-visible):not(:focus-within) {
+      opacity: .92;
+      transform: translate3d(0,16px,0);
+    }
+    /* Preserve full text contrast and avoid nested fade on long-reading pages. */
+    html.has-reveal-motion .site-shell .article-masthead-content.reveal-on-scroll:not(.is-visible),
+    html.has-reveal-motion .site-shell .article-prose .reveal-on-scroll:not(.is-visible),
+    html.has-reveal-motion .site-shell .reveal-on-scroll:focus-within {
+      opacity: 1;
+    }
+    .site-shell .editorial-card.reveal-on-scroll { transition: opacity 450ms ease,transform 480ms var(--motion-ease),border-color 220ms ease; }
+    @keyframes controluce-page-light { from { opacity: .88; } to { opacity: 1; } }
+    @keyframes controluce-light-in { from { opacity: .28; } to { opacity: .85; } }
+    @keyframes controluce-camera-in { from { transform: scale(1.075); } to { transform: scale(1.035); } }
+    @keyframes controluce-copy-in { from { opacity: .82; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .site-shell .editorial-media-frame { transition: box-shadow 360ms ease,border-color 220ms ease; }
+    .site-shell .editorial-card:is(:hover,:focus-within) { transform: translateY(-4px); }
+    .site-shell .editorial-card:is(:hover,:focus-within) .editorial-media-frame {
+      box-shadow: var(--shadow-contact),var(--shadow-lift);
+      border-color: #B18C5E;
+    }
+    .site-shell .editorial-card:is(:hover,:focus-within) .editorial-media-frame::before { opacity: .85; }
+    .site-shell .post-read-more span { transition: transform 300ms var(--motion-ease); }
+    .site-shell .post-title-link:is(:hover,:focus-visible) .post-read-more span { transform: translate(4px,-3px); }
+    .site-shell #in-evidenza section[aria-labelledby="reading-paths-title"] article {
+      transition: transform 380ms var(--motion-ease),box-shadow 350ms ease,border-color 220ms ease;
+    }
+    .site-shell #in-evidenza section[aria-labelledby="reading-paths-title"] article:is(:hover,:focus-within) {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-contact),0 16px 30px -12px rgba(42,29,20,.24);
+    }
+    .site-shell .hero-cta:is(:hover,:focus-visible) { box-shadow: 0 8px 26px rgba(20,15,12,.28),0 0 28px rgba(213,178,127,.32); }
+    .site-shell .editorial-button:not(:disabled):active,
+    .site-shell .hero-cta:active { transform: translateY(1px); }
+  }
+
+  /* Optional native parallax: only capable desktop browsers, no scroll JS.
+     The crop remains filled throughout the small translation. */
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .site-shell .home-hero { view-timeline-name: --controluce-hero; view-timeline-axis: block; }
+      .site-shell .home-hero-image {
+        animation: controluce-camera-scroll 1s linear both;
+        animation-timeline: --controluce-hero;
+        animation-range: exit 0% exit 100%;
+        transition: none;
+      }
+      @keyframes controluce-camera-scroll {
+        from { transform: translateY(0) scale(1.035); }
+        to { transform: translateY(12px) scale(1.075); }
+      }
+    }
+  }
+
+  @media (max-width: 767px), (hover: none), (pointer: coarse) {
+    .site-shell .ambient-light { display: none; }
+    .site-shell .home-hero::before { opacity: .5; animation: none; }
+    .site-shell .home-hero-image { animation: none; transform: scale(1.035); }
+    .site-shell .editorial-card:is(:hover,:focus-within) { transform: none; }
+    .site-shell .editorial-media-frame { box-shadow: var(--shadow-contact),0 9px 22px -12px rgba(42,29,20,.18); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-shell .ambient-light { display: none; }
+    .site-shell .home-hero::before,
+    .site-shell .home-hero-copy > *,
+    .site-shell .home-hero-image,
+    .site-shell .site-page-transition > * { animation: none; }
+    .site-shell .home-hero-image { transform: scale(1.035); }
+    .site-shell .reveal-on-scroll,
+    html.has-reveal-motion .site-shell .reveal-on-scroll:not(.is-visible),
+    .site-shell .editorial-card:is(:hover,:focus-within),
+    .site-shell #in-evidenza section[aria-labelledby="reading-paths-title"] article:is(:hover,:focus-within) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
